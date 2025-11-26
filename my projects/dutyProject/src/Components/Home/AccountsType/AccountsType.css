@@ -1,0 +1,245 @@
+.accounts-type {
+    display: flex;
+    flex-direction: column;
+    padding: 40px 15%;
+    gap: 30px;
+}
+
+.accounts-type>.create {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.accounts-type>.create>.create-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: #0070D2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.accounts-type>.create>.create-button>span {
+    font-size: 1rem;
+}
+
+.table {
+    background-color: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.head-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    background-color: #cddbb3;
+    padding: 12px 20px;
+    font-weight: 600;
+    font-size: 15px;
+    border-bottom: 2px solid #b2c1a1;
+}
+
+.body>div {
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #e1e8dc;
+    transition: background-color 0.3s ease;
+}
+
+.body>div:hover {
+    background-color: #f0f4ea;
+}
+
+.body span:first-child {
+    font-weight: 500;
+    color: #3d4a38;
+}
+
+.body div div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.body div div span {
+    background-color: #d4e4c3;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #2e4d1d;
+    font-weight: 500;
+}
+
+.body>div>span:last-child {
+    text-align: right;
+    color: #888;
+    font-style: italic;
+}
+
+/* Əməliyyatlar (edit/delete) düymələri üçün stil */
+.oporate {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+.oporate button {
+    background-color: #e4ecd4;
+    border: none;
+    padding: 8px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.oporate button:nth-child(1) {
+    color: #0070D2;
+}
+
+.oporate button:nth-child(2) {
+    color: #dc3545;
+}
+
+.oporate button:hover {
+    background-color: #cddbb3;
+    color: #1f2d14;
+}
+
+
+
+/* Account Modal üçün css kodları, məlumatların göndərilməsi və updatesi */
+
+.account-type-modal {
+    background-color: #f9f9f9;
+    box-shadow: 0 0 5px #f0f4ea;
+    z-index: 100000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(228, 236, 212, .3);
+}
+
+.account-type-modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 10px;
+    padding: 30px;
+    background-color: #f0f4ea;
+}
+
+.account-type-modal>form>span {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--mainColor);
+    margin-bottom: 12px;
+}
+
+.account-type-modal form .types {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.account-type-modal form .types label {
+    grid-column: 1 span;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.account-type-modal form .types label:hover {
+    background-color: rgba(128, 128, 0, 0.1);
+}
+
+.account-type-modal form .types label input[type="checkbox"] {
+    accent-color: var(--mainColor);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+.account-type-modal form .types label span {
+    font-size: 14px;
+}
+
+.account-type-modal form > label > input[type="text"] {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 14px;
+  border: 1.5px solid var(--mainColor);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  color: #333;
+  background-color: #fff;
+}
+
+.account-type-modal form > label > input[type="text"]::placeholder {
+  color: var(--mainColor);
+  opacity: 0.7;
+}
+
+.account-type-modal form > label > input[type="text"]:focus {
+  border-color: #7a8b2f; 
+  box-shadow: 0 0 6px rgba(85, 107, 47, 0.5);
+}
+
+
+.account-type-modal form .buttons {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.account-type-modal form .buttons button {
+  padding: 8px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 6px;
+  border: 2px solid var(--mainColor);
+  background-color: var(--mainColor);
+  color: #f0f4ea;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.account-type-modal form .buttons button:hover {
+  background-color: #7a8b2f;
+  border-color: #7a8b2f;
+  color: #fff;
+}
+
+.account-type-modal form .buttons button:first-child {
+  background-color: transparent;
+  color: var(--mainColor);
+}
+
+.account-type-modal form .buttons button:first-child:hover {
+  background-color: rgba(85, 107, 47, 0.1);
+  color: #556B2F;
+}

@@ -1,0 +1,19 @@
+
+12. exceldə sıra sayı, ilk sütun eni və qalın hərf --
+13. Tərxis olanların kliklə ifadəsi. 
+
+
+//Error 2 eded Mövcuddur ve Bu sebebden update olmur.
+//Sabit qalacaqlar sadece redakte de de deyisdirilebilsin.
+
+
+1. login.html
+2. account_list.html
+3. account.py
+4. base.html
+5. account_form_modal.html
+6. model.py
+7. dashboards.py
+
+
+

@@ -1,0 +1,49 @@
+/* Menu bar konteyneri */
+.menu-bar {
+  background-color: #282c34;
+  padding: 15px 30px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Menu siyahısı */
+.menu-bar ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+
+/* Linklərin ümumi stili */
+.menu-bar a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  transition: color 0.3s ease;
+}
+
+/* Hover effekti */
+.menu-bar a:hover {
+  color: #61dafb;
+}
+
+/* Aktiv link (NavLink avtomatik 'active' class verir) */
+.menu-bar a.active {
+  font-weight: 700;
+  text-decoration: underline;
+  color: #21a0f0;
+}
+
+/* content sahəsi (Navbar altındakı sahə) */
+.menu-bar + div {
+  padding: 25px 30px;
+  max-width: 900px;
+  margin: 20px auto;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+  min-height: 70vh;
+  font-family: Arial, sans-serif;
+  color: #333;
+}

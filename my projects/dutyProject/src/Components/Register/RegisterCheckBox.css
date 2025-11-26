@@ -1,0 +1,69 @@
+.check-box {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 0 20px;
+}
+
+/* Label block kimi və mərkəzləşdir */
+.check-box .switch {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    gap: 8px;
+}
+
+/* Checkbox-u gizlət */
+.check-box input[type="checkbox"] {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+/* Slider-in görünüşü */
+.check-box .slider {
+    width: 40px;
+    height: 20px;
+    background-color: #ccc;
+    border-radius: 34px;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+/* Slider-in içindəki dairə */
+.check-box .slider::before {
+    content: "";
+    position: absolute;
+    height: 16px;
+    width: 16px;
+    left: 2px;
+    top: 2px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s ease;
+}
+
+/* Checkbox seçiləndə slider rəngi dəyişir */
+.check-box input[type="checkbox"]:checked+.slider {
+    background-color: var(--mainColor);
+    /* bənövşəyi */
+}
+
+/* Checkbox seçiləndə dairə sağa keçir */
+.check-box input[type="checkbox"]:checked+.slider::before {
+    transform: translateX(20px);
+}
+
+/* Etiket yazısı */
+.check-box .label-text {
+    font-size: 16px;
+    color: #333;
+}
+
+.special-class{
+    display: none !important;
+}

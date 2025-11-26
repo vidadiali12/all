@@ -1,0 +1,84 @@
+.login-form {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+.login-form>form {
+    width: 400px;
+    padding: 20px 0;
+    /* border: 2px solid rgb(87, 238, 87);
+    outline: 3px solid rgb(174, 250, 174); */
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 0 2px lightgray;
+}
+
+.login-form>form>label {
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.login-form>form>label>span {
+    font-weight: 500;
+    font-size: .95rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.login-form>form>label>input,
+.login-form>form>button {
+    display: flex;
+    width: 100%;
+    background-color: transparent;
+    outline: none;
+    border: 1px solid rgb(64, 102, 4);
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.login-form>form>button {
+    display: flex;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    font-weight: 500;
+    margin: 0 20px;
+    width: calc(100% - 40px);
+    background-color: rgb(64, 102, 4);
+    padding: 13px 10px;
+    font-size: 1.05rem;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    transition: .5s;
+}
+
+.login-form>form>button:hover {
+    background-color: rgb(47, 73, 4);
+}
+
+.login-form>form>.login-inform {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+}
+
+.login-form>form>.login-inform>img {
+    width: 100%;
+}
+
+.login-form>form>.login-inform>span {
+    font-weight: bold;
+    display: inline-block;
+    width: 100%;
+    text-align: center;
+    color: rgb(64, 102, 4);
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}

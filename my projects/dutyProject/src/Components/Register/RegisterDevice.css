@@ -1,0 +1,14 @@
+/* .register-device{
+    border: 1px solid var(--mainColor);
+    border-radius: 8px;
+    padding: 20px!important;
+    margin: 0 20px;
+    width: calc(100% - 40px);
+} */
+.device-head {
+    font-size: 1.1rem;
+    padding: 0 20px;
+    position: relative;
+    top: 10px;
+    font-weight: 600;
+}

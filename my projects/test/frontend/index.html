@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Native Chat</title>
+<style>
+  body { font-family: Arial; background:#1e1e2f; color:#f0f0f0; display:flex; flex-direction:column; align-items:center; padding:20px; }
+  input, button { padding:8px 12px; margin:5px; border-radius:5px; border:none; outline:none; }
+  #chat { display:flex; flex-direction:column; width:400px; margin-top:20px; }
+  #messagesContainer { background:#2a2a3f; height:300px; overflow-y:auto; padding:10px; border-radius:8px; margin-bottom:10px; display:flex; flex-direction:column; }
+  .message { padding:6px 10px; margin:4px 0; border-radius:5px; max-width:80%; word-wrap:break-word; }
+  .message.user { background:#4caf50; align-self:flex-end; color:#fff; }
+  .message.other { background:#2196f3; align-self:flex-start; color:#fff; }
+  .message.system { background:#666; align-self:center; font-style:italic; color:#fff; }
+</style>
+</head>
+<body>
+
+<h1>Native Chat</h1>
+<input id="username" placeholder="Username">
+<button id="loginBtn">Login</button>
+
+<div id="chat" style="display:none;">
+  <div id="messagesContainer"></div>
+  <input id="msg" placeholder="Mesaj yaz..." style="width:70%;">
+  <button id="sendBtn">Send</button>
+</div>
+
+<script>
+let ws = null;
+let token = null;
+let myUsername = null;
+
+document.getElementById("loginBtn").onclick = async () => {
+  const username = document.getElementById("username").value.trim();
+  if (!username) return alert("Username daxil et");
+  myUsername = username;
+
+  try {
+    const res = await fetch("http://localhost:3001/login", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({username})
+    });
+    const data = await res.json();
+    token = data.token;
+    alert("Login successful! Mesaj göndərə bilərsən.");
+    document.getElementById("chat").style.display = "flex";
+
+    connectWS();
+  } catch(e) {
+    console.error(e);
+    alert("Login error");
+  }
+};
+
+function connectWS() {
+  ws = new WebSocket("ws://localhost:3000");
+  ws.onopen = () => {
+    ws.send(JSON.stringify({type:'connect', token}));
+  };
+  ws.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    const msgDiv = document.createElement("div");
+
+    if(data.user === "System") msgDiv.className = "message system";
+    else if(data.user === myUsername) msgDiv.className = "message user";
+    else msgDiv.className = "message other";
+
+    msgDiv.textContent = `[${data.time}] ${data.user}: ${data.message}`;
+    const container = document.getElementById("messagesContainer");
+    container.appendChild(msgDiv);
+    container.scrollTop = container.scrollHeight;
+  };
+  ws.onerror = (e) => { alert("WebSocket error!"); console.error(e); };
+  ws.onclose = (e) => { alert("WebSocket closed! code:"+e.code+" reason:"+e.reason); };
+}
+
+// Send
+document.getElementById("sendBtn").onclick = () => {
+  const message = document.getElementById("msg").value.trim();
+  if(!message) return;
+  if(!ws || ws.readyState!==WebSocket.OPEN) return alert("WebSocket bağlıdır!");
+  ws.send(JSON.stringify({type:'chat', message}));
+  document.getElementById("msg").value = "";
+};
+</script>
+
+</body>
+</html>

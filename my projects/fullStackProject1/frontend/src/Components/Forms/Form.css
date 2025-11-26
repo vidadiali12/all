@@ -1,0 +1,17 @@
+.create-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 20px;
+}
+
+.create-form>.form-element {
+    width: 100%;
+}
+
+.create-form>.form-element>.input-field{
+    width: 100%;
+}
+
+.submit-box{
+    margin-top: 20px;
+}

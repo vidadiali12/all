@@ -1,0 +1,159 @@
+.menu {
+    display: flex;
+    padding: 0px 10%;
+    background-color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+}
+
+.menu>nav {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.menu>nav>a {
+    width: 120px;
+    height: 60px;
+}
+
+.menu>nav>a>img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.menu>nav>ul {
+    width: min-content;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.menu>nav>ul>li>a {
+    white-space: nowrap;
+    font-size: .9rem;
+    color: gray;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.menu>nav>ul>li>button {
+    display: flex;
+    gap: 8px;
+    background-color: transparent;
+    color: rgb(64, 102, 4);
+    outline: none;
+    border: none;
+    padding: 5px 7px;
+    cursor: pointer;
+    font-size: .95rem;
+}
+
+.menu>nav>ul>li>button>span {
+    white-space: nowrap;
+    font-size: 1.1rem;
+}
+
+.account-ul {
+    display: flex;
+}
+
+.account-ul>li {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    border: 1px solid rgb(64, 102, 4);
+    white-space: nowrap;
+    padding: 5px 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.account-ul>li>span {
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.account-ul>li>ul {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: calc(100% + 1px);
+    right: 0;
+    padding: 5px 10px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px lightgray;
+    background-color: white;
+    list-style: none;
+    width: min-content;
+    transform: translateY(70px);
+    transition: .8s;
+    visibility: hidden;
+    opacity: 0;
+}
+
+.account-ul>li:hover>ul {
+    visibility: visible;
+    opacity: 1;
+    transform: translateY(0px);
+}
+
+.account-ul>li>ul>li {
+    display: flex;
+}
+
+.account-ul>li>ul>li>button {
+    width: 100%;
+    background-color: transparent;
+    border: none;
+    outline: none;
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row-reverse;
+    padding: 5px 7px;
+    cursor: pointer;
+    font-size: .95rem;
+}
+
+.account-ul>li>ul>li>button>.account-icons {
+    width: 30px;
+    height: 30px;
+    box-shadow: 0 0 3px lightgray;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 8px;
+}
+
+.account-ul>li>button {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.account-ul>li>button>span {
+    font-size: .95rem !important;
+}
+
+.active {
+    position: relative;
+    font-weight: bold;
+    color: rgb(64, 102, 4) !important;
+}
+
+.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: rgb(64, 102, 4);
+}

@@ -1,0 +1,80 @@
+.about-page {
+    margin: 40px auto;
+    padding: 0 30%;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+}
+
+.about-page h1 {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #2a5d15;
+}
+
+.about-section {
+    margin-bottom: 50px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ddd;
+}
+
+.about-section h2 {
+    color: #3c7a17;
+    margin-bottom: 10px;
+}
+
+.about-section h3 {
+    color: #5a8f2a;
+    margin-bottom: 10px;
+}
+
+.teachers-list-label {
+    font-weight: 600;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.teachers-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.teacher-name {
+    background-color: #e4f0d6;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 600;
+    color: #2a5d15;
+    text-align: center;
+}
+
+.subscription-info {
+    background-color: #d8e8c9;
+    padding: 20px;
+    margin-bottom: 40px;
+    font-weight: 600;
+    color: #3c7a17;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.news-item h4 {
+    margin: 0 0 6px 0;
+    color: #5a8f2a;
+}
+
+.news-item p {
+    margin: 0 0 6px 0;
+    color: #555;
+}
+
+.news-item small {
+    color: #888;
+}

@@ -1,0 +1,205 @@
+.register-form {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, .3);
+    position: fixed;
+    left: 0;
+    top: 0;
+}
+
+.register-form>form {
+    width: 70%;
+    padding: 20px 0;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 0 2px lightgray;
+    background-color: white;
+}
+
+.register-form>form>.register-inform {
+    padding: 10px 20px;
+}
+
+.register-form>form>.register-inform>span {
+    font-weight: bold;
+    display: inline-block;
+    width: 100%;
+    color: black;
+    font-size: 1.15rem;
+    text-transform: capitalize;
+}
+
+.register-form>form>.register-first {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+    row-gap: 25px;
+    column-gap: 25px;
+    padding: 0 20px;
+}
+
+.register-form>form>.register-first>label,
+.register-form>form>.register-first>.phone-label>label {
+    grid-column: 1fr;
+    position: relative;
+    height: 45px;
+    display: flex;
+    align-items: center;
+}
+
+.register-form>form>.register-first>.phone-label {
+    display: flex;
+    gap: 0;
+}
+
+.register-form>form>.register-first>label>p,
+.register-form>form>.register-first>.phone-label>label>p {
+    position: absolute;
+    top: calc(100% + 2px);
+    right: 0;
+    font-size: .8rem;
+    color: red;
+    display: none;
+    text-align: right;
+}
+
+.register-form>form>.register-first>label>span,
+.register-form>form>.register-first>.phone-label>label>span {
+    font-weight: 500;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    padding: 1px 5px;
+    border-radius: 3px;
+    position: absolute;
+    top: 0px;
+    left: 10px;
+    width: 100%;
+    height: 100%;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-color: transparent;
+    pointer-events: none;
+    transition: .5s;
+}
+
+.register-form>form>.register-first>label>input:focus~span,
+.register-form>form>.register-first>label>input:not(:placeholder-shown)~span,
+.register-form>form>.register-first>label>select:focus~span,
+.register-form>form>.register-first>label>select:not(:placeholder-shown)~span,
+
+.register-form>form>.register-first>.phone-label>label>input:focus~span,
+.register-form>form>.register-first>.phone-label>label>input:not(:placeholder-shown)~span,
+.register-form>form>.register-first>.phone-label>label>select:focus~span,
+.register-form>form>.register-first>.phone-label>label>select:not(:placeholder-shown)~span {
+    top: -8px;
+    left: 20px;
+    font-size: .75rem;
+    display: inline;
+    width: min-content;
+    height: min-content;
+    white-space: nowrap;
+    border: 1px solid var(--mainColor);
+    background-color: white;
+}
+
+.register-form>form>.register-first>label>input,
+.register-form>form>.register-first>label>select,
+.register-form>form>.register-first>.phone-label>label>input,
+.register-form>form>.register-first>.phone-label>label>select {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    background-color: transparent;
+    outline: none;
+    border: 1px solid var(--mainColor);
+    padding: 0 10px;
+    height: 45px;
+    border-radius: 5px;
+}
+
+.register-form>form>.register-first>.phone-label>label>select {
+    width: 75px;
+    border-right: none;
+    border-radius: 5px 0 0 5px;
+}
+
+.register-form>form>.register-first>.phone-label>label>input {
+    border-radius: 0 5px 5px 0;
+}
+
+.register-form>form>.register-second {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 0 20px;
+}
+
+.register-form>form>.register-second>label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    position: relative;
+}
+
+.register-form>form>.register-second>label>textarea {
+    height: 110px;
+    padding: 10px;
+    width: 100%;
+    outline: none;
+    border: 1px solid var(--mainColor);
+    border-radius: 5px;
+}
+
+.register-form>form>.register-second>label>p {
+    position: absolute;
+    top: calc(100% + 2px);
+    right: 0;
+    font-size: .8rem;
+    color: red;
+    display: none;
+    text-align: right;
+}
+
+
+.register-form>form>.button-box {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 0 20px;
+    padding-top: 15px;
+}
+
+.register-form>form>.button-box>button {
+    border: none;
+    outline: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    color: white;
+    transition: .5s;
+    cursor: pointer;
+}
+
+.register-form>form>.button-box>button:nth-child(1) {
+    background-color: gray;
+}
+
+.register-form>form>.button-box>button:nth-child(1):hover {
+    background-color: rgb(78, 78, 78);
+}
+
+.register-form>form>.button-box>button:nth-child(2) {
+    background-color: var(--mainColor);
+}
+
+.register-form>form>.button-box>button:nth-child(2):hover {
+    background-color: rgb(55, 116, 6);
+}
+
+
+.inputs-error {
+    border: 1px solid red !important;
+}
